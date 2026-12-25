@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>观象 · 奇门命盘</title>
+<style>/*css*/</style>
+<header><nav><span class="logo"></span><b>观象</b><span class="brand">奇门命盘</span><button id="help">ⓘ　排盘说明</button></nav></header>
+<main><aside>
+<form id="form">
+<h2><i>一</i>出生信息</h2>
+<div id="tabs"><button type="button" class="on">公历</button><button type="button">农历</button><button type="button">生辰八字</button></div>
+<div id="fields">
+<label>出生日期</label>
+<div class="row"><input id="year" aria-label="年份" type="number" value="1995" min="1901" max="2100" required><select id="month" aria-label="月份"></select><select id="day" aria-label="日期"></select></div>
+<label>出生时间 <small>北京时间 UTC+8</small></label>
+<div class="row"><select id="hour" aria-label="小时"></select><select id="minute" aria-label="分钟"></select></div>
+</div>
+<div id="bazi" hidden><label for="gz">四柱 · 按年月日时顺序</label><input id="gz" value="乙亥 甲申 己卯 辛未" maxlength="32"><p>输入八个干支字，反查 1901–2100 年间匹配的北京时间。</p><div id="options"></div></div>
+<label>性别与大运</label><div class="row"><select id="sex" aria-label="性别"><option>男</option><option>女</option></select><select id="direction" aria-label="排运规则"><option value="web">热卜网页对照</option><option value="sex">按性别顺逆</option></select></div>
+<p id="sexHint">网页对照按年干阳顺阴逆，不区分男女。</p>
+<label for="method">排盘方式</label>
+<div class="row"><select id="method"><option value="yin">阴盘命理奇门</option><option value="chaibu">时家拆补法</option></select><select id="manual" aria-label="定局"><option value="0">自动定局</option></select></div>
+<label><input id="split" type="checkbox"> 早晚子时（午夜换日柱）</label>
+<div id="sun"><label><input type="checkbox" id="solar"> 使用真太阳时</label>
+<div id="geo" hidden><label for="place">出生地 · 省市区中心经度</label><input id="place" list="places" placeholder="输入地区名称或手动填经度"><datalist id="places"></datalist><label for="lng">出生地经度（东正西负）</label><input type="number" id="lng" disabled required min="-180" max="180" step="any" placeholder="如 115.42"><small>按北京时间校正</small></div></div>
+<div id="error" role="alert"></div>
+<button class="primary" id="submit">生成命盘</button>
+</form>
+<section><h2><i>二</i>四柱干支</h2><div id="pillars"></div><div id="facts"></div></section>
+</aside>
+<article>
+<div class="toolbar"><h2>奇门九宫盘</h2><button id="copy">复制给 AI</button><button class="primary" id="save">导出 JSON</button></div>
+<div id="stamp"></div><div id="status" role="status"></div>
+<div class="row adjust"><button id="prev">‹ 上局</button><button id="reset">恢复自动</button><button id="next">下局 ›</button></div>
+<div id="focus" hidden></div>
+<div id="ring"><div id="top"></div><div id="left"></div><div id="grid"></div><div id="right"></div><div id="bottom"></div></div>
+<footer><span class="god">八神</span><span class="star">九星</span><span class="gate">八门</span><span>天 / 地盘干</span><small>点击宫位查看详情</small></footer><div class="legend"><span class="penalty">击刑</span><span class="tomb">入墓</span><span class="both">刑墓并见</span><span class="pressure">门迫</span>　外圈为地支配干，宫内“暗”为值使法暗干</div>
+</article></main>
+<section class="extra" id="timeline"><h2>大运与流年</h2><p id="yunTitle"></p><div id="cycles"></div><div id="yearTitle"></div><div id="years"></div><div id="selection"></div></section>
+<section class="extra" id="library"><h2>命盘笔记</h2><textarea id="notes" maxlength="5000" placeholder="记录核盘要点。保存后留在本机，复制和导出 JSON 也会包含笔记。"></textarea><div class="row"><button class="primary" id="store">保存本盘</button><select id="records" aria-label="本地命盘"></select><button id="restore">打开</button><button id="remove">删除</button></div></section>
+<div class="note">本机离线计算，不上传出生信息</div>
+<dialog><button id="close" aria-label="关闭">×</button><div id="detail"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>/*js*/</script></html>
